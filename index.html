@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FOXRIVER // 09 — PIXEL ARCHIVE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="openingOverlay" class="opening-overlay">
+      <div class="opening-box">
+        <div class="opening-grid-bg"></div>
+        <div id="openingSprite"></div>
+        <div class="opening-meta">
+          <span class="code-blink">CELL BLOCK A // 03:17 AM</span>
+          <h2>MICHAEL SCOFIELD</h2>
+          <p>Setiap tembok punya titik lemah. Lihat lebih dekat.</p>
+          <div class="opening-bar">
+            <div id="openingBarFill" class="opening-bar-fill"></div>
+          </div>
+        </div>
+        <button type="button" id="skipOpeningBtn" class="pixel-btn">SKIP &gt;&gt;</button>
+      </div>
+    </div>
+
+    <div id="pixelCursor" class="pixel-cursor"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <div class="progress-rail">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <header class="hud-top">
+      <div class="wrap hud-inner">
+        <a href="#stage" class="brand-logo" data-scramble="FOXRIVER//09">FOXRIVER//09</a>
+        <div class="hud-meters">
+          <span class="meter-box">ALERT <strong id="alertValue">64%</strong></span>
+          <span class="meter-box">SYNC <strong id="syncValue">00%</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="stage" class="stage-section wrap">
+        <div class="terminal-frame">
+          <div id="charTabs" class="char-tabs" role="tablist"></div>
+
+          <div class="scene-viewport">
+            <div class="blueprint-lines"></div>
+            <div class="cell-bars"></div>
+            <div id="spriteStage" class="sprite-stage" title="Klik untuk memicu glitch"></div>
+            <span id="subjectCode" class="subject-tag"></span>
+          </div>
+
+          <div class="dialog-panel">
+            <div class="dialog-meta">
+              <span id="speakerTag" class="speaker-tag"></span>
+              <span id="clockTag" class="clock-tag"></span>
+            </div>
+            <p id="dialogText" class="dialog-text"></p>
+            <div id="actionChoices" class="action-choices"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="section wrap">
+        <div class="section-head">
+          <span class="tag-cyan">DOSSIER // 00</span>
+          <h2>BERKAS UTAMA // OPERATOR</h2>
+        </div>
+
+        <div class="pixel-card dossier-profile">
+          <div class="photo-slot">
+            <div class="photo-fallback">
+              <span>NO SIGNAL</span>
+              <small>SLOT FOTO DIKONFIGURASI NANTI</small>
+            </div>
+            <span class="photo-badge">VERIFIED // ID-01</span>
+          </div>
+
+          <div class="profile-details">
+            <div class="profile-top">
+              <span class="tag-red">STATUS: AKTIF DALAM BAYANGAN</span>
+              <h3><span data-scramble="NAMA KAMU // ARCHITECT">NAMA KAMU // ARCHITECT</span></h3>
+            </div>
+            <p class="profile-bio">
+              Catatan personal di balik layar. Mengamati pola, menyusun langkah dari balik kode, dan menyimpan detail yang tidak terlihat orang lain.
+            </p>
+            <div class="profile-specs">
+              <div class="spec-item">
+                <span>PERAN</span>
+                <strong>STRATEGIST</strong>
+              </div>
+              <div class="spec-item">
+                <span>SEKTOR</span>
+                <strong>NIGHT WATCH</strong>
+              </div>
+              <div class="spec-item">
+                <span>SANDI</span>
+                <strong>ORIGAMI-09</strong>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button type="button" id="accessBtn" class="pixel-btn">CEK IZIN AKSES</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="crew" class="section wrap">
+        <div class="section-head">
+          <span class="tag-cyan">FILES // 01-04</span>
+          <h2>ARSIP SUBJEK TERKAIT</h2>
+        </div>
+        <div id="crewGrid" class="crew-grid"></div>
+      </section>
+    </main>
+
+    <nav class="dock-wrap" aria-label="Navigasi Bawah">
+      <div class="pixel-dock">
+        <a href="#stage" class="dock-btn" data-tip="ADEGAN">
+          <svg viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="2" y="2" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <rect x="5" y="5" width="2" height="2" fill="#e11d48" />
+          </svg>
+        </a>
+        <a href="#profile" class="dock-btn" data-tip="PROFIL">
+          <svg viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="4" y="2" width="4" height="4" fill="currentColor" />
+            <rect x="2" y="7" width="8" height="3" fill="#e11d48" />
+          </svg>
+        </a>
+        <a href="#crew" class="dock-btn" data-tip="ARSIP">
+          <svg viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <rect x="2" y="3" width="8" height="1.5" fill="currentColor" />
+            <rect x="2" y="6" width="8" height="1.5" fill="currentColor" />
+            <rect x="2" y="9" width="5" height="1.5" fill="#e11d48" />
+          </svg>
+        </a>
+        <button type="button" id="replayOpeningBtn" class="dock-btn" data-tip="OPENING">
+          <svg viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <polygon points="3,2 10,6 3,10" fill="#38bdf8" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <script src="script.js"></script>
+  </body>
+</html>
